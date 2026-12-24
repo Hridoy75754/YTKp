@@ -34,7 +34,7 @@ class LimusicLyricsProvider(
                     Request
                         .Builder()
                         .url("$LYRICS_URL$id")
-                        .header("User-Agent", "Flow/${BuildConfig.VERSION_NAME}")
+                        .header("User-Agent", "YTKp/${BuildConfig.VERSION_NAME}")
                         .header("Accept", "application/json")
                         .build()
                 val body =

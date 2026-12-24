@@ -80,7 +80,7 @@ class LrcRedLyricsProvider(
             Request
                 .Builder()
                 .url(url)
-                .header("User-Agent", "Flow/${BuildConfig.VERSION_NAME}")
+                .header("User-Agent", "YTKp/${BuildConfig.VERSION_NAME}")
                 .build()
         return client.newCall(request).execute().use { response ->
             when {
