@@ -24,6 +24,11 @@ object ThemeCatalog {
      */
     val palettes: List<ThemeCatalogEntry> =
         listOf(
+            ThemeCatalogEntry(ThemeMode.YTKP_CINEMA, R.string.theme_name_ytkp_cinema, R.string.theme_desc_ytkp_cinema),
+            ThemeCatalogEntry(ThemeMode.YTKP_OCEAN, R.string.theme_name_ytkp_ocean, R.string.theme_desc_ytkp_ocean),
+            ThemeCatalogEntry(ThemeMode.YTKP_EMERALD, R.string.theme_name_ytkp_emerald, R.string.theme_desc_ytkp_emerald),
+            ThemeCatalogEntry(ThemeMode.YTKP_PURPLE, R.string.theme_name_ytkp_purple, R.string.theme_desc_ytkp_purple),
+            ThemeCatalogEntry(ThemeMode.YTKP_WHITE, R.string.theme_name_ytkp_white, R.string.theme_desc_ytkp_white),
             ThemeCatalogEntry(ThemeMode.DARK, R.string.theme_name_classic_dark, R.string.theme_desc_classic_dark),
             ThemeCatalogEntry(ThemeMode.MATERIAL_YOU, R.string.theme_name_material_you, R.string.theme_desc_material_you),
             ThemeCatalogEntry(ThemeMode.MONOCHROME, R.string.theme_name_monochrome, R.string.theme_desc_monochrome),

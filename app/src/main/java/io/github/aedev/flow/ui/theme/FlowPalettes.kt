@@ -14,6 +14,146 @@ import androidx.compose.ui.graphics.Color
 object FlowPalettes {
     private val palettes: Map<ThemeMode, PalettePair> =
         mapOf(
+            ThemeMode.YTKP_CINEMA to
+                PalettePair(
+                    id = "ytkp_cinema",
+                    light =
+                        PaletteSeed(
+                            primary = Color(0xFFB00D16),
+                            onPrimary = Color(0xFFFFFFFF),
+                            secondary = Color(0xFF5C5C5C),
+                            background = Color(0xFFFFFFFF),
+                            surface = Color(0xFFF2F2F5),
+                            onSurface = Color(0xFF141414),
+                            onSurfaceVariant = Color(0xFF5C5C5C),
+                            outline = Color(0xFFD5D5DC),
+                            error = Color(0xFFB3261E),
+                        ),
+                    dark =
+                        PaletteSeed(
+                            primary = Color(0xFFC4101A),
+                            onPrimary = Color(0xFFFFFFFF),
+                            secondary = Color(0xFFB3B3B3),
+                            background = Color(0xFF0B0B0B),
+                            surface = Color(0xFF1A1A1A),
+                            onSurface = Color(0xFFFFFFFF),
+                            onSurfaceVariant = Color(0xFFB3B3B3),
+                            outline = Color(0xFF333333),
+                            error = Color(0xFFFF6B6B),
+                        ),
+                ),
+            ThemeMode.YTKP_OCEAN to
+                PalettePair(
+                    id = "ytkp_ocean",
+                    light =
+                        PaletteSeed(
+                            primary = Color(0xFF0B62A8),
+                            onPrimary = Color(0xFFFFFFFF),
+                            secondary = Color(0xFF5C5C5C),
+                            background = Color(0xFFFFFFFF),
+                            surface = Color(0xFFF2F2F5),
+                            onSurface = Color(0xFF141414),
+                            onSurfaceVariant = Color(0xFF5C5C5C),
+                            outline = Color(0xFFD5D5DC),
+                            error = Color(0xFFB3261E),
+                        ),
+                    dark =
+                        PaletteSeed(
+                            primary = Color(0xFF4DB3FF),
+                            onPrimary = Color(0xFF04121F),
+                            secondary = Color(0xFF9DB8D6),
+                            background = Color(0xFF08182B),
+                            surface = Color(0xFF10263F),
+                            onSurface = Color(0xFFEEF6FF),
+                            onSurfaceVariant = Color(0xFF9DB8D6),
+                            outline = Color(0xFF26486E),
+                            error = Color(0xFFFF6B6B),
+                        ),
+                ),
+            ThemeMode.YTKP_EMERALD to
+                PalettePair(
+                    id = "ytkp_emerald",
+                    light =
+                        PaletteSeed(
+                            primary = Color(0xFF0A6B46),
+                            onPrimary = Color(0xFFFFFFFF),
+                            secondary = Color(0xFF5C5C5C),
+                            background = Color(0xFFFFFFFF),
+                            surface = Color(0xFFF2F2F5),
+                            onSurface = Color(0xFF141414),
+                            onSurfaceVariant = Color(0xFF5C5C5C),
+                            outline = Color(0xFFD5D5DC),
+                            error = Color(0xFFB3261E),
+                        ),
+                    dark =
+                        PaletteSeed(
+                            primary = Color(0xFF3DDC97),
+                            onPrimary = Color(0xFF03150D),
+                            secondary = Color(0xFF9CC4B0),
+                            background = Color(0xFF07130F),
+                            surface = Color(0xFF10261E),
+                            onSurface = Color(0xFFEFFCF5),
+                            onSurfaceVariant = Color(0xFF9CC4B0),
+                            outline = Color(0xFF254A3B),
+                            error = Color(0xFFFF6B6B),
+                        ),
+                ),
+            ThemeMode.YTKP_PURPLE to
+                PalettePair(
+                    id = "ytkp_purple",
+                    light =
+                        PaletteSeed(
+                            primary = Color(0xFF5B36B8),
+                            onPrimary = Color(0xFFFFFFFF),
+                            secondary = Color(0xFF5C5C5C),
+                            background = Color(0xFFFFFFFF),
+                            surface = Color(0xFFF2F2F5),
+                            onSurface = Color(0xFF141414),
+                            onSurfaceVariant = Color(0xFF5C5C5C),
+                            outline = Color(0xFFD5D5DC),
+                            error = Color(0xFFB3261E),
+                        ),
+                    dark =
+                        PaletteSeed(
+                            primary = Color(0xFFB69CFF),
+                            onPrimary = Color(0xFF160B2E),
+                            secondary = Color(0xFFB9A9D9),
+                            background = Color(0xFF140D22),
+                            surface = Color(0xFF211737),
+                            onSurface = Color(0xFFF5F0FF),
+                            onSurfaceVariant = Color(0xFFB9A9D9),
+                            outline = Color(0xFF3D2E63),
+                            error = Color(0xFFFF6B6B),
+                        ),
+                ),
+            ThemeMode.YTKP_WHITE to
+                PalettePair(
+                    id = "ytkp_white",
+                    light =
+                        PaletteSeed(
+                            primary = Color(0xFF1D4ED8),
+                            onPrimary = Color(0xFFFFFFFF),
+                            secondary = Color(0xFF5C5C5C),
+                            background = Color(0xFFFFFFFF),
+                            surface = Color(0xFFF2F2F5),
+                            onSurface = Color(0xFF141414),
+                            onSurfaceVariant = Color(0xFF5C5C5C),
+                            outline = Color(0xFFD5D5DC),
+                            error = Color(0xFFB3261E),
+                        ),
+                    dark =
+                        PaletteSeed(
+                            primary = Color(0xFF8AAAFF),
+                            onPrimary = Color(0xFF06122E),
+                            secondary = Color(0xFFB5B9C3),
+                            background = Color(0xFF101114),
+                            surface = Color(0xFF1B1D22),
+                            onSurface = Color(0xFFF3F4F7),
+                            onSurfaceVariant = Color(0xFFB5B9C3),
+                            outline = Color(0xFF343842),
+                            error = Color(0xFFFF6B6B),
+                        ),
+                ),
             ThemeMode.DARK to
                 PalettePair(
                     id = "default",

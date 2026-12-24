@@ -54,6 +54,11 @@ enum class ThemeMode {
     ROYAL_GOLD,
     CREAM_LIGHT,
     MATERIAL_YOU,
+    YTKP_CINEMA,
+    YTKP_OCEAN,
+    YTKP_EMERALD,
+    YTKP_PURPLE,
+    YTKP_WHITE,
     CUSTOM,
     LIGHT,
     OLED,
@@ -98,7 +103,7 @@ enum class ThemeMode {
 
 fun ThemeMode.defaultVariant(): ThemeVariant =
     when (this) {
-        ThemeMode.LIGHT, ThemeMode.CREAM_LIGHT -> ThemeVariant.LIGHT
+        ThemeMode.LIGHT, ThemeMode.CREAM_LIGHT, ThemeMode.YTKP_WHITE -> ThemeVariant.LIGHT
         ThemeMode.OLED -> ThemeVariant.AMOLED
         else -> ThemeVariant.DARK
     }
@@ -129,7 +134,7 @@ fun ThemeMode.isEffectivelyDark(
     if (this == ThemeMode.SYSTEM) return isSystemDark
     themeVariant?.let { return it != ThemeVariant.LIGHT }
     return when (resolveSystemDefault(isSystemDark, systemLightThemeMode, systemDarkThemeMode)) {
-        ThemeMode.LIGHT, ThemeMode.CREAM_LIGHT -> false
+        ThemeMode.LIGHT, ThemeMode.CREAM_LIGHT, ThemeMode.YTKP_WHITE -> false
         ThemeMode.SYSTEM, ThemeMode.MATERIAL_YOU -> isSystemDark
         else -> true
     }

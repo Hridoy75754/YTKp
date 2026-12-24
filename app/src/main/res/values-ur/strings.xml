@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">فلو</string>
+    <string name="app_name">YTKp</string>
     <string name="subscriptions_search_placeholder">سبسکرپشن تلاش کریں…</string>
     <string name="subscriptions_sort_label">چینلز کو ترتیب دیں</string>
     <string name="subscriptions_sort_default">ڈیفالٹ</string>
@@ -118,7 +118,7 @@
     <string name="saved_to_library">لائبریری میں محفوظ کر لیا گیا</string>
     <string name="subscriptions_video_section_title">ویڈیو سبسکرپشنز</string>
     <string name="subscriptions_music_section_title">میوزک سبسکرپشنز</string>
-    <string name="app_name_uppercase">FLOW</string>
+    <string name="app_name_uppercase">YTKp</string>
     <string name="deep_flow_mode_subtitle">براؤز کرتے وقت سیکھنے کو روک دیں۔</string>
     <string name="player_appearance_haptics_subtitle">پلیئر ٹیپس اور اشاروں پر ہلکے سے وائبریٹ کریں۔</string>
     <string name="lyrics_provider_youtube_music_desc">سادہ متن · دھن کا ٹیب</string>
