@@ -32,6 +32,8 @@ class LocalDataManager
         private val gson = Gson()
 
         companion object {
+            private val AUTO_THEME = booleanPreferencesKey("ytkp_auto_theme")
+            private val AUTO_THEME_INDEX = intPreferencesKey("ytkp_auto_theme_index")
             private val THEME_MODE = stringPreferencesKey("theme_mode")
             private val ACCENT_COLOR = stringPreferencesKey("accent_color")
             private val SUBSCRIPTIONS = stringPreferencesKey("subscriptions")
@@ -174,12 +176,32 @@ class LocalDataManager
         // Theme Settings
         val themeMode: Flow<ThemeMode> =
             context.dataStore.data.map { prefs ->
-                parseThemeMode(prefs[THEME_MODE], ThemeMode.SYSTEM)
+                parseThemeMode(prefs[THEME_MODE], ThemeMode.YTKP_CINEMA)
             }
 
         suspend fun setThemeMode(mode: ThemeMode) {
             context.dataStore.edit { prefs ->
                 prefs[THEME_MODE] = mode.canonicalFamily().name
+                prefs[THEME_VARIANT] = mode.defaultVariant().name
+                prefs[AUTO_THEME] = false
+            }
+        }
+
+        val autoTheme: Flow<Boolean> = context.dataStore.data.map { prefs -> prefs[AUTO_THEME] ?: true }
+
+        suspend fun setAutoTheme(enabled: Boolean) {
+            context.dataStore.edit { prefs -> prefs[AUTO_THEME] = enabled }
+        }
+
+        /** Moves to the next of the five YTKp themes. */
+        suspend fun rotateTheme() {
+            context.dataStore.edit { prefs ->
+                if (prefs[AUTO_THEME] == false) return@edit
+                val themes = ThemeCatalog.palettes.map { it.mode }
+                val index = ((prefs[AUTO_THEME_INDEX] ?: -1) + 1).mod(themes.size)
+                prefs[AUTO_THEME_INDEX] = index
+                prefs[THEME_MODE] = themes[index].name
+                prefs[THEME_VARIANT] = themes[index].defaultVariant().name
             }
         }
 

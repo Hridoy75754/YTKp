@@ -1,5 +1,12 @@
 package io.github.aedev.flow.ui.screens.settings.appearance.theme
 
+import kotlinx.coroutines.launch
+import io.github.aedev.flow.data.local.LocalDataManager
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.remember
+import androidx.compose.material3.Switch
+import androidx.compose.material3.ListItem
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.heightIn
@@ -84,29 +91,21 @@ internal fun ThemeScreen(
         onBack = onBack,
         highlight = highlight,
     ) {
-        group(key = "theme.mode") {
-            switch(
-                ThemeIndex.followSystem,
-                checked = settings.followsSystem,
-                onCheckedChange = { viewModel.setFollowSystem(it, isSystemDark) },
+        item("theme.auto") {
+            val context = LocalContext.current
+            val dataManager = remember(context) { LocalDataManager(context.applicationContext) }
+            val autoTheme by dataManager.autoTheme.collectAsStateWithLifecycle(initialValue = true)
+            val scope = rememberCoroutineScope()
+            ListItem(
+                headlineContent = { Text("অটো থিম") },
+                supportingContent = { Text("প্রতিবার অ্যাপ খুললে থিম বদলাবে") },
+                trailingContent = {
+                    Switch(checked = autoTheme, onCheckedChange = { scope.launch { dataManager.setAutoTheme(it) } })
+                },
             )
-            if (settings.followsSystem) {
-                nav(
-                    ThemeIndex.lightModeTheme,
-                    value = lightSlotName,
-                    icon = Icons.Outlined.LightMode,
-                    onClick = { slotDialog = SystemSlot.LIGHT },
-                )
-                nav(
-                    ThemeIndex.darkModeTheme,
-                    value = darkSlotName,
-                    icon = Icons.Outlined.DarkMode,
-                    onClick = { slotDialog = SystemSlot.DARK },
-                )
-                toggleGroup(ThemeIndex.darkModeStyle, darkStyleOptions, settings.systemDarkVariant, viewModel::setSystemDarkVariant)
-            } else {
-                toggleGroup(ThemeIndex.style, styleOptions, settings.variant, viewModel::setVariant)
-            }
+        }
+        group(key = "theme.mode") {
+            toggleGroup(ThemeIndex.style, styleOptions, settings.variant, viewModel::setVariant)
         }
         if (!settings.followsSystem && customItems.isNotEmpty()) {
             header(key = "theme.custom", text = R.string.settings_custom_themes_title)

@@ -221,7 +221,12 @@ class MainActivity : ComponentActivity() {
 
         // Read now, alongside the rest of startup, so the theme is usually known by the first composition.
         val storedTheme = MutableStateFlow<ThemeSettings?>(null)
-        lifecycleScope.launch { dataManager.themeSettings(appFontPreferences).collect { storedTheme.value = it } }
+        val coldStart = !themeRotated
+        themeRotated = true
+        lifecycleScope.launch {
+            if (coldStart) dataManager.rotateTheme()
+            dataManager.themeSettings(appFontPreferences).collect { storedTheme.value = it }
+        }
 
         motionScale.install(this)
         setContent {
@@ -617,6 +622,7 @@ class MainActivity : ComponentActivity() {
     }
 
     companion object {
+        private var themeRotated = false
         const val EXTRA_BENCHMARK_BYPASS_ONBOARDING = "io.github.aedev.flow.extra.BENCHMARK_BYPASS_ONBOARDING"
     }
 }

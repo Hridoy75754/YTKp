@@ -54,11 +54,12 @@ internal fun HomeFeedGrid(
     topPadding: Dp = 0.dp,
 ) {
     val videos = uiState.videos
+    val hero = videos.firstOrNull()
     val channelMemoryReason = stringResource(R.string.home_reason_channel_memory)
     val rows =
         remember(videos, feedLayout.columns, uiState.continueWatchingVideos.isNotEmpty(), showShorts && uiState.shorts.isNotEmpty()) {
             homeFeedRows(
-                videos = videos,
+                videos = videos.drop(1),
                 columns = feedLayout.columns,
                 showContinueWatching = uiState.continueWatchingVideos.isNotEmpty(),
                 showShorts = showShorts && uiState.shorts.isNotEmpty(),
@@ -86,6 +87,12 @@ internal fun HomeFeedGrid(
         contentPadding = plan.contentPadding(top = FeedTopPadding + topPadding, bottom = flowBottomContentPadding()),
         verticalArrangement = Arrangement.spacedBy(plan.rowSpacing),
     ) {
+        if (hero != null) {
+            item(key = "ytkp_hero", contentType = HomeContentType.Hero, span = { GridItemSpan(maxLineSpan) }) {
+                YtkpHero(video = hero, onPlay = { onVideoClick(hero) })
+            }
+        }
+
         itemsIndexed(
             items = rows,
             key = { _, row -> row.key },
@@ -178,4 +185,4 @@ internal fun HomeFeedGrid(
 }
 
 // A row-layout card and a stacked one have different trees, so each gets its own reuse pool.
-private enum class HomeContentType { VideoRow, VideoStacked, ContinueWatching, Shorts, LoadingMore, LoadMoreFailed, EndFooter }
+private enum class HomeContentType { VideoRow, VideoStacked, ContinueWatching, Shorts, Hero, LoadingMore, LoadMoreFailed, EndFooter }

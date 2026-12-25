@@ -17,12 +17,14 @@ data class ThemeCatalogEntry(
  * TV appearance pane all read it, so a palette is never called two different things.
  */
 object ThemeCatalog {
+    private const val OFFERED_THEMES = 5
+
     /**
      * Every built-in palette in the picker, in display order: Flow Desktop's catalogue with Material You
      * after Flow Default, then the palettes only Android has so far. System Default and custom themes
      * are not palettes and are offered separately.
      */
-    val palettes: List<ThemeCatalogEntry> =
+    private val allPalettes: List<ThemeCatalogEntry> =
         listOf(
             ThemeCatalogEntry(ThemeMode.YTKP_CINEMA, R.string.theme_name_ytkp_cinema, R.string.theme_desc_ytkp_cinema),
             ThemeCatalogEntry(ThemeMode.YTKP_OCEAN, R.string.theme_name_ytkp_ocean, R.string.theme_desc_ytkp_ocean),
@@ -62,6 +64,8 @@ object ThemeCatalog {
             ThemeCatalogEntry(ThemeMode.CREAM_LIGHT, R.string.theme_name_cream_paper, R.string.theme_desc_cream_paper),
         )
 
+    val palettes: List<ThemeCatalogEntry> = allPalettes.take(OFFERED_THEMES)
+
     @StringRes
     fun nameRes(mode: ThemeMode): Int =
         when (mode) {
@@ -69,6 +73,6 @@ object ThemeCatalog {
             ThemeMode.LIGHT -> R.string.theme_name_pure_light
             ThemeMode.OLED -> R.string.theme_name_true_black
             ThemeMode.CUSTOM -> R.string.theme_name_custom
-            else -> palettes.first { it.mode == mode }.nameRes
+            else -> allPalettes.first { it.mode == mode }.nameRes
         }
 }
