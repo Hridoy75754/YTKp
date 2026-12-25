@@ -16,6 +16,7 @@ import io.github.aedev.flow.ui.theme.CustomTheme
 import io.github.aedev.flow.ui.theme.ThemeMode
 import io.github.aedev.flow.ui.theme.ThemeVariant
 import io.github.aedev.flow.ui.theme.canonicalFamily
+import io.github.aedev.flow.ui.theme.ThemeCatalog
 import io.github.aedev.flow.ui.theme.defaultVariant
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
