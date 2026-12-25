@@ -1,5 +1,8 @@
 package io.github.aedev.flow.ui.screens.home
 
+import io.github.aedev.flow.R
+import androidx.compose.ui.res.painterResource
+import androidx.compose.foundation.Image
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -60,6 +63,11 @@ internal fun FlowHeaderLogoIcon(
         animationSpec = tween(durationMillis = 250),
         label = "deepFlowIncognitoAlpha",
     )
+
+    if (!isDeepFlowActive) {
+        Image(painter = painterResource(R.drawable.ytkp_icon_header), contentDescription = null, modifier = modifier)
+        return
+    }
 
     Canvas(modifier = modifier) {
         val sx = size.width / 24f
