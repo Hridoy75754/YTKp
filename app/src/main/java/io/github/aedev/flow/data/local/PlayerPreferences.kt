@@ -2568,13 +2568,13 @@ class PlayerPreferences(
     val defaultQualityWifi: Flow<VideoQuality> =
         context.devicePreferencesDataStore.data
             .map { preferences ->
-                VideoQuality.fromString(preferences[DeviceKeys.DEFAULT_QUALITY_WIFI] ?: VideoQuality.AUTO.label)
+                VideoQuality.fromString(preferences[DeviceKeys.DEFAULT_QUALITY_WIFI] ?: VideoQuality.Q_720P.label)
             }
 
     val defaultQualityCellular: Flow<VideoQuality> =
         context.devicePreferencesDataStore.data
             .map { preferences ->
-                VideoQuality.fromString(preferences[DeviceKeys.DEFAULT_QUALITY_CELLULAR] ?: VideoQuality.AUTO.label)
+                VideoQuality.fromString(preferences[DeviceKeys.DEFAULT_QUALITY_CELLULAR] ?: VideoQuality.Q_480P.label)
             }
 
     /** Playback keeps to 30 fps streams where a video has them; see FrameRateLimit. */
@@ -6737,7 +6737,7 @@ enum class BufferProfile(
     AGGRESSIVE("Fast Start", 5_000, 30_000, 500, 2_500),
 
     // Balanced: Good default for most connections
-    STABLE("Balanced", 20_000, 50_000, 2_500, 5_000),
+    STABLE("Balanced", 20_000, 50_000, 1_000, 2_500),
 
     // Data Saver: Minimize data usage with smaller buffers
     DATASAVER("Data Saver", 12_000, 25_000, 1_500, 3_000),

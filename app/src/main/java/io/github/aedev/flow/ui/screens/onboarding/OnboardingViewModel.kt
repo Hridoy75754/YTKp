@@ -107,13 +107,13 @@ class OnboardingViewModel
         }
 
         fun next() {
-            val next = OnboardingStep.entries.getOrNull(_state.value.step.index + 1)
+            val next = OnboardingStep.flow.getOrNull(OnboardingStep.flow.indexOf(_state.value.step) + 1)
             if (next == null) complete() else goTo(next)
         }
 
         /** Steps back; false on the first step, so the system can handle back itself. */
         fun back(): Boolean {
-            val previous = OnboardingStep.entries.getOrNull(_state.value.step.index - 1) ?: return false
+            val previous = OnboardingStep.flow.getOrNull(OnboardingStep.flow.indexOf(_state.value.step) - 1) ?: return false
             goTo(previous)
             return true
         }

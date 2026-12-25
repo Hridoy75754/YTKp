@@ -27,7 +27,10 @@ enum class OnboardingStep(
     val showsProgress: Boolean get() = labelRes != null
 
     companion object {
-        val progressSteps: List<OnboardingStep> = entries.filter { it.showsProgress }
+        /** The steps actually shown, in order. */
+        val flow: List<OnboardingStep> = listOf(WELCOME, IMPORT, READY)
+
+        val progressSteps: List<OnboardingStep> = flow.filter { it.showsProgress }
     }
 }
 
