@@ -35,7 +35,7 @@ jobs:
           STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ytkp
-        run: ./gradlew assembleFossRelease --stacktrace
+        run: ./gradlew assembleFossRelease -PytkpBuild=${{ github.run_number }} --stacktrace
       - name: Check the APKs are signed with the permanent key
         env:
           EXPECTED: 1e67449d61619dca3480304d6452fdb6c72891c07d1e5b11e6f9e26da801f000
@@ -45,6 +45,8 @@ jobs:
           for apk in app/build/outputs/apk/foss/release/*arm*.apk; do
             FP=$("$SIGNER" verify --print-certs "$apk" | grep -m1 'SHA-256' | awk '{print $NF}')
             test "$FP" = "$EXPECTED"
+            AAPT=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+            "$AAPT" dump badging "$apk" | head -1 | grep -F "versionName='3.0.5.${{ github.run_number }}'"
           done
       - uses: actions/upload-artifact@v4
         with:
@@ -54,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "build-${{ github.run_number }}" app/build/outputs/apk/foss/release/*arm*.apk \
+          gh release create "v3.0.5.${{ github.run_number }}" app/build/outputs/apk/foss/release/*arm*.apk \
             --target "$GITHUB_SHA" --latest \
-            --title "YTKp build ${{ github.run_number }}" \
+            --title "YTKp 3.0.5.${{ github.run_number }}" \
             --notes "Most phones: download the arm64-v8a APK. Source code and GPL-3.0 license are in this repository. Builds older than the new signing key must be uninstalled once before installing this one."

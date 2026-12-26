@@ -51,7 +51,7 @@ internal fun rememberNewSettings(viewModel: NewSettingsViewModel = hiltViewModel
             SettingsIndex.all
                 .filter {
                     it.availability.isAvailable(
-                        githubFeatures = BuildConfig.UPDATER_ENABLED,
+                        githubFeatures = BuildConfig.DISCORD_ENABLED,
                         sdk = Build.VERSION.SDK_INT,
                         tv = onTv,
                     )

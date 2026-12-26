@@ -11,31 +11,21 @@ class GitHubReleaseTest {
         digest: String? = null,
     ) = GitHubAsset(name, "https://example.test/$name", size, digest)
 
-    private val splits = listOf(asset("flow-armeabi-v7a.apk"), asset("flow-foss-arm64-v8a.apk"), asset("flow-arm64-v8a.apk"))
+    private val splits = listOf(asset("app-foss-armeabi-v7a-release.apk"), asset("app-foss-arm64-v8a-release.apk"))
 
     @Test
-    fun `an arm64 device gets the arm64 github build`() {
-        assertThat(selectApk(splits, listOf("arm64-v8a", "armeabi-v7a"))?.name).isEqualTo("flow-arm64-v8a.apk")
+    fun `an arm64 device gets the arm64 build`() {
+        assertThat(selectApk(splits, listOf("arm64-v8a", "armeabi-v7a"))?.name).isEqualTo("app-foss-arm64-v8a-release.apk")
     }
 
     @Test
     fun `an arm32 device gets the armv7 build`() {
-        assertThat(selectApk(splits, listOf("armeabi-v7a", "armeabi"))?.name).isEqualTo("flow-armeabi-v7a.apk")
+        assertThat(selectApk(splits, listOf("armeabi-v7a", "armeabi"))?.name).isEqualTo("app-foss-armeabi-v7a-release.apk")
     }
 
     @Test
-    fun `an unpublished abi gets nothing when there is no universal build`() {
+    fun `an unpublished abi gets nothing`() {
         assertThat(selectApk(splits, listOf("x86_64", "x86"))).isNull()
-    }
-
-    @Test
-    fun `an unpublished abi falls back to the universal build`() {
-        assertThat(selectApk(splits + asset("flow.apk"), listOf("x86_64"))?.name).isEqualTo("flow.apk")
-    }
-
-    @Test
-    fun `a foss build is never picked`() {
-        assertThat(selectApk(listOf(asset("flow-foss.apk"), asset("flow.apk")), listOf("arm64-v8a"))?.name).isEqualTo("flow.apk")
     }
 
     @Test
@@ -52,7 +42,7 @@ class GitHubReleaseTest {
             """
             {"tag_name":"v2.3.0","body":"## New features","html_url":"https://github.com/Flow-Tube/Flow/releases/tag/v2.3.0",
              "published_at":"2026-09-28T10:00:00Z","draft":false,
-             "assets":[{"name":"flow-arm64-v8a.apk","browser_download_url":"https://example.test/a","size":17613193,
+             "assets":[{"name":"app-foss-arm64-v8a-release.apk","browser_download_url":"https://example.test/a","size":17613193,
                         "digest":"sha256:F900AB"}]}
             """.trimIndent()
 
@@ -60,7 +50,7 @@ class GitHubReleaseTest {
 
         assertThat(release?.version).isEqualTo("2.3.0")
         assertThat(release?.publishedAt).isEqualTo(Instant.parse("2026-09-28T10:00:00Z"))
-        assertThat(release?.apk).isEqualTo(ReleaseApk("flow-arm64-v8a.apk", "https://example.test/a", 17613193, "f900ab"))
+        assertThat(release?.apk).isEqualTo(ReleaseApk("app-foss-arm64-v8a-release.apk", "https://example.test/a", 17613193, "f900ab"))
     }
 
     @Test

@@ -2,6 +2,7 @@ package io.github.aedev.flow.ui.components.settings
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
+import io.github.aedev.flow.BuildConfig
 
 /**
  * One option in Settings, declared once. The row on its page is drawn from this entry and the
@@ -37,6 +38,9 @@ sealed interface SettingAvailability {
     /** Only in builds that ship the in-app updater and other github-flavor features. */
     data object GithubOnly : SettingAvailability
 
+    /** Only in builds that ship the in-app updater. */
+    data object UpdaterOnly : SettingAvailability
+
     data class MinSdk(
         val sdk: Int,
     ) : SettingAvailability
@@ -55,6 +59,7 @@ sealed interface SettingAvailability {
         when (this) {
             Always -> true
             GithubOnly -> githubFeatures
+            UpdaterOnly -> BuildConfig.UPDATER_ENABLED
             is MinSdk -> sdk >= this.sdk
             NotOnTv -> !tv
             TvOnly -> tv

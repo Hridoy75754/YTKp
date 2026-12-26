@@ -40,7 +40,7 @@ internal object NotificationsIndex {
             R.string.notif_type_updates,
             types,
             R.string.notif_type_updates_subtitle,
-            availability = SettingAvailability.GithubOnly,
+            availability = SettingAvailability.UpdaterOnly,
         )
     val updatePageOnLaunch =
         entry(
@@ -48,7 +48,7 @@ internal object NotificationsIndex {
             R.string.update_page_on_launch,
             types,
             R.string.update_page_on_launch_summary,
-            availability = SettingAvailability.GithubOnly,
+            availability = SettingAvailability.UpdaterOnly,
         )
     val general = entry("general", R.string.notif_type_general, types, R.string.notif_type_general_subtitle)
     val system =

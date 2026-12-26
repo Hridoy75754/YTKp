@@ -63,7 +63,7 @@ internal object HomeIndex {
             summary = R.string.check_for_updates_subtitle,
             section = R.string.settings_header_about,
             destination = home,
-            availability = SettingAvailability.GithubOnly,
+            availability = SettingAvailability.UpdaterOnly,
         )
     val support =
         SettingEntry(

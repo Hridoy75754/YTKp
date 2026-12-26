@@ -50,6 +50,9 @@ fun translatedLocaleTags(): List<String> =
         }.map { if (it == "in" || it.startsWith("in-")) "id" + it.removePrefix("in") else it }
         .sorted()
 
+// CI passes its run number, so every release has a higher version than the one before.
+val ytkpBuild = (findProperty("ytkpBuild") as String?)?.toIntOrNull() ?: 0
+
 android {
     namespace = "io.github.aedev.flow"
     compileSdk {
@@ -60,8 +63,8 @@ android {
         applicationId = "io.github.hridoy75754.ytkp"
         minSdk = 26
         targetSdk = 36
-        versionCode = 20
-        versionName = "3.0.5"
+        versionCode = 20 + ytkpBuild
+        versionName = if (ytkpBuild > 0) "3.0.5.$ytkpBuild" else "3.0.5"
 
         buildConfigField("int", "NIGHTLY_RUN", "0")
         buildConfigField("String", "APP_LANGUAGE_TAGS", "\"${(listOf("en") + translatedLocaleTags()).joinToString(",")}\"")
@@ -102,11 +105,13 @@ android {
             dimension = "version"
             isDefault = true
             buildConfigField("Boolean", "UPDATER_ENABLED", "true")
+            buildConfigField("Boolean", "DISCORD_ENABLED", "true")
             buildConfigField("String", "DISCORD_APPLICATION_ID", "\"1526515771021328514\"")
         }
         create("foss") {
             dimension = "version"
-            buildConfigField("Boolean", "UPDATER_ENABLED", "false")
+            buildConfigField("Boolean", "UPDATER_ENABLED", "true")
+            buildConfigField("Boolean", "DISCORD_ENABLED", "false")
         }
     }
 

@@ -32,7 +32,7 @@ internal fun rememberSearchableSettings(): List<SearchableSetting> {
     val onTv = LocalDpadNavigation.current
     return remember(configuration, onTv) {
         SettingsIndex.all
-            .filter { it.availability.isAvailable(githubFeatures = BuildConfig.UPDATER_ENABLED, sdk = Build.VERSION.SDK_INT, tv = onTv) }
+            .filter { it.availability.isAvailable(githubFeatures = BuildConfig.DISCORD_ENABLED, sdk = Build.VERSION.SDK_INT, tv = onTv) }
             .filter { DestinationIndex.isReachable(it, onTv) }
             .map { it.resolve(resources) }
     }
