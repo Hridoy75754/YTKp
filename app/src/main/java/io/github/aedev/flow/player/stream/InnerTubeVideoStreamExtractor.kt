@@ -307,6 +307,17 @@ object InnerTubeVideoStreamExtractor {
             }
         }
 
+        // Kids and label videos answer UNPLAYABLE on the app client and then give the web clients no
+        // playable format, so TV_TIZEN is asked before them rather than after.
+        if (!tvAsked && !liveDetected[0] && failureReasons.any { "status=UNPLAYABLE" in it }) {
+            tvAsked = true
+            TizenStreamResolver.resolve(videoId, failureReasons, liveDetected)?.let {
+                Log.w(TAG, "Extraction OK for $videoId via TV_TIZEN (mode=DIRECT/unplayable)")
+                PlayerDiagnostics.logWarning(TAG, "extract OK $videoId via TV_TIZEN mode=DIRECT/unplayable")
+                return it
+            }
+        }
+
         if (liveDetected[0]) {
             tryLiveClients(videoId, failureReasons)?.let {
                 Log.w(TAG, "Live manifest for $videoId via ${it.usedClient.clientName} (live-clients)")
