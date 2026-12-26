@@ -8,6 +8,7 @@ import io.github.aedev.flow.data.local.PlayerPreferences
 import io.github.aedev.flow.data.local.SubscriptionRepository
 import io.github.aedev.flow.data.model.Video
 import io.github.aedev.flow.data.recommendation.ChannelMemoryRepository
+import io.github.aedev.flow.data.recommendation.FeedExclusions
 import io.github.aedev.flow.data.recommendation.FlowNeuroEngine
 import io.github.aedev.flow.data.recommendation.LiveTitlePlay
 import io.github.aedev.flow.data.recommendation.NeighbourChannelsRepository
@@ -316,8 +317,13 @@ internal class HomeFeedLoader(
                         .filter { it.source == FeedSource.RELATED }
                         .mapTo(session.relatedPickIds) { it.video.id }
 
+                    // A new install has nothing to personalise from, and an empty mix would leave a blank page.
+                    val isNewViewer = userSubs.isEmpty() && brain.totalInteractions < NEW_VIEWER_INTERACTIONS
+                    if ((isNewViewer || finalMix.isEmpty()) && showRegionalFeed(region, finalMix, exclusions, now)) {
+                        return@launch
+                    }
                     if (finalMix.isEmpty()) {
-                        settleWithoutFeed(error = null)
+                        settleWithoutFeed(error = appContext.getString(R.string.error_failed_to_load_feed))
                         return@launch
                     }
                     val relatedMetrics =
@@ -443,6 +449,44 @@ internal class HomeFeedLoader(
                     settleWithoutFeed(error = appContext.getString(R.string.error_failed_to_load_feed))
                 }
             }
+    }
+
+    /** Publishes [region]'s videos ahead of [personal]; false when none could be fetched. */
+    private suspend fun showRegionalFeed(
+        region: String,
+        personal: List<Video>,
+        exclusions: FeedExclusions,
+        now: Long,
+    ): Boolean {
+        val regional =
+            regionalVideos(region) { session.searchPages.firstPage(it) }
+                .filterNot { it.isShort }
+                .filterWatched(session.watchedVideoIds.value)
+                .filterNot(exclusions::hidesFromRecommendations)
+        if (regional.isEmpty()) return false
+        val videos = (regional + personal).distinctBy { it.id }
+        val holdBack = session.cachedOnScreenIds != null
+        uiState.update { state ->
+            val settled =
+                state.copy(
+                    isLoading = false,
+                    isRefreshing = false,
+                    hasMorePages = false,
+                    loadMoreFailed = false,
+                    isFlowFeed = true,
+                    error = null,
+                    lastRefreshTime = now,
+                )
+            if (holdBack) {
+                settled.copy(pendingFeed = HomePendingFeed(videos, state.shorts, emptyMap()))
+            } else {
+                settled.copy(videos = videos, origins = emptyMap())
+            }
+        }
+        HomeFeedCache.update(videos, uiState.value.shorts)
+        persistentHomeFeedCache.saveLastFeed(videos, emptyMap())
+        chipFeeds.refreshChips()
+        return true
     }
 
     /** Keeps the recorded snapshot's shown feed current as wave 2, late uploads and load-more add to it. */
