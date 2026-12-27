@@ -61,7 +61,7 @@ internal fun HomeFeedGrid(
             homeFeedRows(
                 videos = videos.drop(1),
                 columns = feedLayout.columns,
-                showContinueWatching = uiState.continueWatchingVideos.isNotEmpty(),
+                showContinueWatching = hero == null && uiState.continueWatchingVideos.isNotEmpty(),
                 showShorts = showShorts && uiState.shorts.isNotEmpty(),
             )
         }
@@ -75,6 +75,21 @@ internal fun HomeFeedGrid(
             itemsKey = rows,
         )
     val stripCardWidth = feedStripCardWidth(feedLayout.rowWidth, ContinueWatchingShelfDefaults.CardWidth)
+
+    val continueWatchingShelf: @Composable () -> Unit = {
+        ContinueWatchingShelf(
+            entries = uiState.continueWatchingVideos,
+            onVideoClick = { videoId ->
+                uiState.continueWatchingVideos
+                    .find { it.videoId == videoId }
+                    ?.let(onContinueWatchingClick)
+            },
+            onRemove = onContinueWatchingRemove,
+            onSeeAllClick = onSeeAllHistory,
+            cardWidth = stripCardWidth,
+            modifier = Modifier.testTag("home_continue_watching_shelf"),
+        )
+    }
 
     LazyVerticalGrid(
         columns = plan.cells,
@@ -90,6 +105,13 @@ internal fun HomeFeedGrid(
         if (hero != null) {
             item(key = "ytkp_hero", contentType = HomeContentType.Hero, span = { GridItemSpan(maxLineSpan) }) {
                 YtkpHero(video = hero, onPlay = { onVideoClick(hero) })
+            }
+        }
+
+        // Right under the hero: after the first feed card the shelf sits more than a screen down.
+        if (hero != null && uiState.continueWatchingVideos.isNotEmpty()) {
+            item(key = "ytkp_continue_watching", contentType = HomeContentType.ContinueWatching, span = { GridItemSpan(maxLineSpan) }) {
+                continueWatchingShelf()
             }
         }
 
@@ -123,18 +145,7 @@ internal fun HomeFeedGrid(
                 }
 
                 HomeFeedRow.ContinueWatching -> {
-                    ContinueWatchingShelf(
-                        entries = uiState.continueWatchingVideos,
-                        onVideoClick = { videoId ->
-                            uiState.continueWatchingVideos
-                                .find { it.videoId == videoId }
-                                ?.let(onContinueWatchingClick)
-                        },
-                        onRemove = onContinueWatchingRemove,
-                        onSeeAllClick = onSeeAllHistory,
-                        cardWidth = stripCardWidth,
-                        modifier = Modifier.testTag("home_continue_watching_shelf"),
-                    )
+                    continueWatchingShelf()
                 }
 
                 HomeFeedRow.Shorts -> {
